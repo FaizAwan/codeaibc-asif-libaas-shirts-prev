@@ -1,2 +1,5 @@
-# codeaibc-asif-libaas-shirts-prev
-libaas-shirts by Asif
+# libaas-shirts
+
+Built by **Asif** with CodeAIBC Studio.
+
+Live website: https://codeaibc.commandercity.org/asif/libaas-shirts-prev/

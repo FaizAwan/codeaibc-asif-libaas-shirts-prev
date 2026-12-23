@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=ea5e676a-84da-4785-9586-5b6f417b231d
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>LIBAAS — Premium Shirts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Archivo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#f3ead9; --cream2:#eadfc8; --ink:#1c1917; --char:#23201d;
+  --maroon:#6e1423; --maroon2:#8c1d30; --gold:#c19a4b; --line:rgba(28,25,23,.16);
+  --serif:"Cormorant Garamond",serif; --cond:"Oswald",sans-serif; --body:"Archivo",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--cream);color:var(--ink);overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer;min-height:2.25rem}
+::selection{background:var(--maroon);color:var(--cream)}
+.ajrak{height:14px;background:
+  repeating-linear-gradient(45deg,var(--maroon) 0 10px,var(--gold) 10px 14px,#1d2f4d 14px 24px,var(--cream) 24px 27px)}
+/* ---------- top bar ---------- */
+.topbar{position:fixed;inset:0 0 auto 0;z-index:60;display:flex;align-items:center;gap:1rem;
+  padding:.8rem clamp(1rem,4vw,2.5rem);mix-blend-mode:difference;color:#f3ead9}
+.logo{font-family:var(--cond);font-weight:700;font-size:1.35rem;letter-spacing:.28em}
+.logo span{color:var(--gold)}
+.topbar nav{margin-left:auto;display:flex;gap:1.4rem}
+.topbar nav a{color:inherit;text-decoration:none;font-size:.78rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:.5rem 0}
+.cart-btn{background:none;border:1px solid currentColor;color:inherit;border-radius:999px;
+  padding:.45rem 1rem;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.cart-btn b{background:var(--gold);color:#1c1917;border-radius:999px;padding:.05rem .45rem;margin-left:.35rem}
+@media(max-width:640px){.topbar nav{display:none}}
+/* ---------- hero scroll scene ---------- */
+.hero-wrap{height:430vh;position:relative}
+.hero{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--cream)}
+.hero-glow{position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 42%,rgba(193,154,75,.35),transparent 70%)}
+.hero-word{position:absolute;top:50%;font-family:var(--cond);font-weight:700;line-height:.85;
+  font-size:clamp(6rem,24vw,21rem);letter-spacing:.01em;color:var(--ink);white-space:nowrap;will-change:transform,opacity}
+.hero-word.l{right:50%;transform-origin:right center}
+.hero-word.r{left:50%;transform-origin:left center}
+.hero-sub{position:absolute;top:16%;left:50%;transform:translateX(-50%);font-family:var(--cond);
+  font-size:clamp(2.6rem,9vw,7.5rem);font-weight:600;letter-spacing:.34em;color:transparent;
+  -webkit-text-stroke:1.5px rgba(110,20,35,.55);white-space:nowrap;will-change:transform,opacity}
+.hero-shirt{position:absolute;left:50%;top:53%;width:min(58vh,88vw);aspect-ratio:4/5;
+  transform:translate(-50%,-50%);will-change:transform,opacity;filter:drop-shadow(0 42px 42px rgba(20,12,6,.38))}
+.hero-shirt img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.hero-macro,.hero-model{position:absolute;inset:0;opacity:0;will-change:transform,opacity}
+.hero-macro img,.hero-model img{width:100%;height:100%;object-fit:cover}
+.hero-model img{object-position:50% 18%}
+.hero-model::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,12,10,.82) 0%,rgba(16,12,10,.35) 55%,transparent 80%)}
+.hero-final{visibility:hidden;position:absolute;left:clamp(1.2rem,6vw,5rem);bottom:12%;z-index:5;color:var(--cream);opacity:0;will-change:transform,opacity}
+.hero-final .k{font-size:.78rem;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:var(--gold)}
+.hero-final h1{font-family:var(--cond);font-weight:700;font-size:clamp(2.8rem,8.5vw,6.5rem);line-height:.98;text-transform:uppercase;margin:.4rem 0 1.2rem}
+.hero-final h1 em{font-family:var(--serif);font-style:italic;font-weight:600;text-transform:none;color:var(--gold)}
+.cta{display:inline-flex;align-items:center;gap:.6rem;background:var(--maroon);color:var(--cream);border:none;
+  border-radius:999px;padding:.95rem 1.9rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.82rem;text-decoration:none;
+  transition:transform .25s,background .25s}
+.cta:hover{background:var(--maroon2);transform:translateY(-2px)}
+.hero-cap{position:absolute;left:clamp(1.2rem,5vw,3.5rem);bottom:2.2rem;z-index:6;max-width:22rem}
+.hero-cap .stage{font-size:.72rem;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--maroon)}
+.hero-cap p{font-family:var(--serif);font-style:italic;font-size:clamp(1.35rem,3vw,1.9rem);line-height:1.15;margin-top:.3rem}
+.hero-hint{position:absolute;right:clamp(1.2rem,5vw,3.5rem);bottom:2.2rem;z-index:6;text-align:center;
+  font-size:.7rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase}
+.hero-hint .arr{display:block;font-size:1.3rem;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+.hero-progress{position:absolute;left:0;bottom:0;height:4px;background:var(--maroon);width:0;z-index:7}
+.hero-price{position:absolute;right:clamp(1.2rem,5vw,3.5rem);top:15%;z-index:6;text-align:right}
+.hero-price .from{font-size:.7rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;opacity:.65}
+.hero-price .amt{font-family:var(--cond);font-size:clamp(1.6rem,4vw,2.6rem);font-weight:600}
+.hero-price .demo{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;opacity:.55}
+@media(max-width:640px){.hero-cap{max-width:15rem;bottom:4.6rem}.hero-hint{bottom:4.6rem}.hero-price{top:11%}}
+/* ---------- marquee ---------- */
+.marquee{background:var(--ink);color:var(--cream);overflow:hidden;padding:.9rem 0}
+.marquee-track{display:flex;gap:2.5rem;width:max-content;animation:mq 26s linear infinite;
+  font-family:var(--cond);font-weight:600;font-size:1.5rem;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap}
+.marquee-track span em{font-family:var(--serif);font-style:italic;text-transform:none;color:var(--gold);letter-spacing:0}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* ---------- section shells ---------- */
+section{position:relative}
+.sec-head{padding:clamp(3.5rem,8vw,6rem) clamp(1.2rem,6vw,5rem) 1rem;display:flex;align-items:flex-end;gap:1.5rem;flex-wrap:wrap}
+.sec-head .no{font-family:var(--cond);font-size:1rem;font-weight:600;color:var(--maroon);letter-spacing:.2em}
+.sec-head h2{font-family:var(--cond);font-weight:700;text-transform:uppercase;line-height:.95;font-size:clamp(2.6rem,7vw,5.2rem)}
+.sec-head h2 em{font-family:var(--serif);font-style:italic;font-weight:600;text-transform:none;color:var(--maroon)}
+.sec-head p{max-width:26rem;line-height:1.55;opacity:.75;margin-left:auto}
+/* ---------- rack ---------- */
+.rack-sec{background:var(--char);color:var(--cream);padding-bottom:4.5rem;overflow:hidden}
+.rack-sec .sec-head h2 em{color:var(--gold)}
+.rack-sec .sec-head .no{color:var(--gold)}
+.rack-stage{position:relative;height:min(72svh,640px);margin-top:1rem;perspective:1400px;touch-action:pan-y;cursor:grab}
+.rack-stage:active{cursor:grabbing}
+.rail{position:absolute;left:4%;right:4%;top:7%;height:6px;border-radius:3px;
+  background:linear-gradient(180deg,#d8c9a3,#8a7648 55%,#5e4f2c);box-shadow:0 14px 24px rgba(0,0,0,.5)}
+.rail::before,.rail::after{content:"";position:absolute;top:-4px;width:14px;height:14px;border-radius:50%;background:var(--gold)}
+.rail::before{left:-6px}.rail::after{right:-6px}
+.rack-item{position:absolute;left:50%;top:2.2%;width:min(46vh,74vw);aspect-ratio:4/5;will-change:transform,opacity,filter}
+.rack-item img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 34px 30px rgba(0,0,0,.55));pointer-events:none}
+.rack-floor{position:absolute;left:0;right:0;bottom:0;height:16%;
+  background:radial-gradient(55% 100% at 50% 0%,rgba(193,154,75,.28),transparent 70%)}
+.rack-info{display:flex;flex-wrap:wrap;align-items:center;gap:1.2rem 2rem;
+  padding:0 clamp(1.2rem,6vw,5rem)}
+.rack-info .name{font-family:var(--cond);font-size:clamp(1.9rem,4.5vw,3rem);font-weight:600;text-transform:uppercase;line-height:1}
+.rack-info .meta{opacity:.7;font-size:.92rem;margin-top:.35rem}
+.rack-info .price{font-family:var(--cond);font-size:1.7rem;font-weight:600;color:var(--gold)}
+.rack-info .price small{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;opacity:.7;font-family:var(--body)}
+.sizes{display:flex;gap:.45rem}
+.sizes button{width:2.7rem;height:2.7rem;border-radius:50%;border:1px solid currentColor;background:none;color:inherit;font-weight:700}
+.sizes button.on{background:var(--maroon);border-color:var(--maroon);color:var(--cream)}
+.rack-nav{display:flex;align-items:center;gap:1rem;margin-left:auto}
+.arrow-btn{width:3.2rem;height:3.2rem;border-radius:50%;border:1px solid rgba(243,234,217,.4);
+  background:none;color:var(--cream);font-size:1.25rem;transition:background .2s}
+.arrow-btn:hover{background:var(--maroon)}
+.rack-dots{display:flex;gap:.45rem;justify-content:center;margin-top:1.4rem}
+.rack-dots button{width:.65rem;height:.65rem;min-height:0;border-radius:50%;border:none;background:rgba(243,234,217,.3);padding:0}
+.rack-dots button.on{background:var(--gold);transform:scale(1.35)}
+.drag-note{text-align:center;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;opacity:.55;margin-top:.9rem}
+/* ---------- studio ---------- */
+.studio{background:var(--cream);padding-bottom:5rem;overflow:hidden}
+.studio-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;padding:1rem clamp(1.2rem,6vw,5rem) 0;align-items:center}
+.studio-stage{position:relative;border-radius:28px;min-height:min(78svh,680px);overflow:hidden;
+  display:grid;place-items:center;transition:background .7s;perspective:1200px;touch-action:pan-y;cursor:grab}
+.studio-word{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-family:var(--cond);font-weight:700;font-size:clamp(3.2rem,9.5vw,8.5rem);letter-spacing:.04em;
+  text-transform:uppercase;white-space:nowrap;opacity:.16;transition:opacity .4s}
+.studio-shirt{width:min(52vh,80%);aspect-ratio:4/5;will-change:transform;filter:drop-shadow(0 36px 34px rgba(20,12,6,.35))}
+.studio-shirt img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.studio-tag{position:absolute;left:1.2rem;bottom:1.1rem;font-size:.72rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;opacity:.75}
+.ctrl h3{font-size:.74rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;margin:1.5rem 0 .7rem;color:var(--maroon)}
+.ctrl h3:first-child{margin-top:0}
+.swatches{display:flex;gap:.7rem;flex-wrap:wrap}
+.swatch{width:3rem;height:3rem;border-radius:50%;border:2px solid transparent;padding:3px;background:none}
+.swatch i{display:block;width:100%;height:100%;border-radius:50%;border:1px solid rgba(0,0,0,.18)}
+.swatch.on{border-color:var(--maroon)}
+.pills{display:flex;gap:.55rem;flex-wrap:wrap}
+.pills button{border:1px solid var(--line);background:#fff8;border-radius:999px;padding:.65rem 1.15rem;font-weight:600}
+.pills button.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.studio-price{display:flex;align-items:baseline;gap:1rem;margin:1.8rem 0 1.1rem}
+.studio-price .amt{font-family:var(--cond);font-size:2.6rem;font-weight:600}
+.studio-price .demo{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;opacity:.55}
+.studio-name{font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--maroon)}
+@media(max-width:860px){.studio-grid{grid-template-columns:1fr}.studio-stage{min-height:62svh}}
+/* ---------- journey ---------- */
+.journey-wrap{height:360vh;background:var(--ink)}
+.journey{position:sticky;top:0;height:100svh;overflow:hidden;color:var(--cream)}
+.journey-track{display:flex;height:100%;width:max-content;will-change:transform}
+.panel{width:100vw;height:100%;position:relative;display:grid;place-items:center;overflow:hidden;flex:none}
+.panel .big{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-family:var(--cond);font-weight:700;font-size:clamp(5rem,19vw,17rem);letter-spacing:.02em;
+  text-transform:uppercase;white-space:nowrap;opacity:.92}
+.panel .big.outline{color:transparent;-webkit-text-stroke:2px rgba(243,234,217,.65)}
+.panel .p-shirt{width:min(54vh,80vw);aspect-ratio:4/5;z-index:2;filter:drop-shadow(0 40px 40px rgba(0,0,0,.5))}
+.panel .p-shirt img{width:100%;height:100%;object-fit:contain}
+.panel .p-photo{width:min(52vh,82vw);height:min(72svh,640px);z-index:2;border-radius:22px;overflow:hidden;
+  box-shadow:0 40px 60px rgba(0,0,0,.55)}
+.panel .p-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.panel .p-info{position:absolute;left:clamp(1.2rem,6vw,5rem);bottom:9%;z-index:3}
+.panel .p-info .nm{font-family:var(--cond);font-size:clamp(1.7rem,4vw,2.6rem);font-weight:600;text-transform:uppercase}
+.panel .p-info .ds{font-family:var(--serif);font-style:italic;font-size:1.3rem;color:var(--gold)}
+.panel .p-info .pr{margin:.5rem 0 1rem;font-weight:700;letter-spacing:.06em}
+.journey-bar{position:absolute;left:clamp(1.2rem,6vw,5rem);right:clamp(1.2rem,6vw,5rem);bottom:2rem;height:3px;background:rgba(243,234,217,.22);z-index:5}
+.journey-bar i{display:block;height:100%;background:var(--gold);width:0}
+/* ---------- collection ---------- */
+.collection{padding-bottom:5rem;background:linear-gradient(180deg,var(--cream),var(--cream2))}
+.filters{display:flex;gap:.55rem;flex-wrap:wrap;padding:0 clamp(1.2rem,6vw,5rem) 1.6rem}
+.filters button{border:1px solid var(--line);background:none;border-radius:999px;padding:.65rem 1.3rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem}
+.filters button.on{background:var(--maroon);color:var(--cream);border-color:var(--maroon)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.2rem;padding:0 clamp(1.2rem,6vw,5rem)}
+.card{border-radius:22px;overflow:hidden;background:#fff6;box-shadow:0 18px 36px rgba(60,40,10,.10);
+  transition:transform .35s,box-shadow .35s}
+.card:hover{transform:translateY(-6px);box-shadow:0 30px 48px rgba(60,40,10,.16)}
+.card .ph{aspect-ratio:4/4.4;display:grid;place-items:center;position:relative;overflow:hidden}
+.card .ph img.shirt{height:92%;object-fit:contain;filter:drop-shadow(0 22px 20px rgba(20,12,6,.3));transition:transform .5s}
+.card:hover .ph img.shirt{transform:scale(1.06) rotate(-1.5deg)}
+.card .ph img.cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.card .cat{position:absolute;top:.9rem;left:.9rem;z-index:2;background:rgba(28,25,23,.78);color:var(--cream);
+  font-size:.66rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;padding:.4rem .7rem;border-radius:999px}
+.card .bd{padding:1.05rem 1.15rem 1.2rem;display:flex;align-items:center;gap:.8rem}
+.card .nm{font-family:var(--cond);font-size:1.25rem;font-weight:600;text-transform:uppercase;line-height:1.05}
+.card .fb{font-size:.85rem;opacity:.65;margin-top:.2rem}
+.card .pr{margin-left:auto;text-align:right;font-family:var(--cond);font-size:1.25rem;font-weight:600;white-space:nowrap}
+.card .pr small{display:block;font-family:var(--body);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;opacity:.55}
+.quick{width:100%;border:none;background:var(--ink);color:var(--cream);padding:.9rem;
+  font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:.78rem;transition:background .2s}
+.quick:hover{background:var(--maroon)}
+.card.hide{display:none}
+/* ---------- fabric tech ---------- */
+.fabric-wrap{height:280vh;background:var(--char)}
+.fabric{position:sticky;top:0;height:100svh;overflow:hidden;color:var(--cream)}
+.fabric img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform,opacity}
+.fabric::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,14,12,.88),rgba(18,14,12,.25) 60%,transparent)}
+.fabric-copy{position:absolute;z-index:2;left:clamp(1.2rem,6vw,5rem);top:14%;max-width:30rem}
+.fabric-copy h2{font-family:var(--cond);font-weight:700;text-transform:uppercase;line-height:.95;font-size:clamp(2.6rem,7vw,5rem)}
+.fabric-copy h2 em{font-family:var(--serif);font-style:italic;font-weight:600;text-transform:none;color:var(--gold)}
+.fabric-steps{position:absolute;z-index:2;left:clamp(1.2rem,6vw,5rem);bottom:9%;display:flex;flex-direction:column;gap:1rem}
+.fstep{display:flex;gap:1rem;align-items:flex-start;opacity:.18;transform:translateX(-14px);transition:opacity .3s,transform .3s}
+.fstep.on{opacity:1;transform:none}
+.fstep .n{font-family:var(--cond);font-weight:700;color:var(--gold);border:1px solid var(--gold);
+  width:2.4rem;height:2.4rem;border-radius:50%;display:grid;place-items:center;flex:none}
+.fstep b{font-family:var(--cond);text-transform:uppercase;letter-spacing:.08em;font-size:1.15rem}
+.fstep p{opacity:.78;line-height:1.45;max-width:24rem}
+/* ---------- gallery ---------- */
+.gallery{background:var(--ink);color:var(--cream);padding-bottom:4.5rem;overflow:hidden}
+.gallery .sec-head h2 em{color:var(--gold)} .gallery .sec-head .no{color:var(--gold)}
+.gal-view{overflow:hidden;cursor:grab;touch-action:pan-y}
+.gal-view:active{cursor:grabbing}
+.gal-track{display:flex;gap:1.1rem;padding:1rem clamp(1.2rem,6vw,5rem);width:max-content;will-change:transform}
+.gal-item{width:min(70vw,380px);height:min(62svh,520px);border-radius:22px;overflow:hidden;position:relative;flex:none}
+.gal-item img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;pointer-events:none}
+.gal-item .cap{position:absolute;left:1rem;bottom:1rem;font-family:var(--serif);font-style:italic;font-size:1.35rem;
+  text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.gal-item.shirt-panel{display:grid;place-items:center}
+.gal-item.shirt-panel img{width:82%;height:88%;object-fit:contain;filter:drop-shadow(0 30px 28px rgba(0,0,0,.45))}
+/* ---------- footer ---------- */
+footer{background:var(--cream);padding:4.5rem clamp(1.2rem,6vw,5rem) 3rem;text-align:center}
+footer .big{font-family:var(--cond);font-weight:700;font-size:clamp(3.4rem,13vw,10rem);line-height:.9;letter-spacing:.06em}
+footer .big span{color:var(--maroon)}
+footer p{opacity:.72;max-width:30rem;margin:1rem auto 1.8rem;line-height:1.55}
+.news{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap}
+.news input{border:1px solid var(--line);background:#fff9;border-radius:999px;padding:.9rem 1.4rem;
+  font-family:inherit;font-size:1rem;min-width:min(320px,80vw);color:var(--ink)}
+.foot-note{margin-top:2.6rem;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;opacity:.5}
+/* ---------- cart drawer ---------- */
+.scrim{position:fixed;inset:0;background:rgba(18,14,12,.55);backdrop-filter:blur(3px);z-index:80;
+  opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{visibility:hidden;transition:transform .45s cubic-bezier(.22,1,.36,1),visibility 0s .45s;position:fixed;top:0;right:0;bottom:0;width:min(430px,92vw);background:var(--cream);z-index:90;
+  transform:translateX(105%);
+  display:flex;flex-direction:column;box-shadow:-30px 0 60px rgba(0,0,0,.3);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.drawer.on{transform:none;visibility:visible;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.drawer header{display:flex;align-items:center;padding:1.3rem 1.4rem;border-bottom:1px solid var(--line)}
+.drawer header h3{font-family:var(--cond);font-size:1.6rem;text-transform:uppercase;letter-spacing:.06em}
+.drawer .x{margin-left:auto;background:none;border:1px solid var(--line);width:2.6rem;height:2.6rem;border-radius:50%;font-size:1.05rem}
+.cart-items{flex:1;overflow-y:auto;padding:1rem 1.4rem;display:flex;flex-direction:column;gap:1rem}
+.cart-empty{text-align:center;opacity:.6;padding:3rem 1rem;line-height:1.6}
+.ci{display:flex;gap:.9rem;align-items:center;background:#fff7;border-radius:16px;padding:.7rem}
+.ci .thumb{width:58px;height:70px;border-radius:10px;display:grid;place-items:center;flex:none;overflow:hidden}
+.ci .thumb img{height:94%;object-fit:contain}
+.ci .thumb img.cover{width:100%;height:100%;object-fit:cover}
+.ci .nm{font-weight:700}
+.ci .ds{font-size:.82rem;opacity:.65}
+.ci .row{display:flex;align-items:center;gap:.55rem;margin-top:.4rem}
+.qty{display:flex;align-items:center;gap:.4rem}
+.qty button{width:2rem;height:2rem;min-height:0;border-radius:50%;border:1px solid var(--line);background:none;font-weight:700}
+.ci .amt{margin-left:auto;font-family:var(--cond);font-weight:600;font-size:1.1rem}
+.ci .rm{background:none;border:none;color:var(--maroon);font-weight:700;font-size:.8rem;padding:.3rem}
+.drawer footer{padding:1.2rem 1.4rem;border-top:1px solid var(--line);text-align:left;background:none}
+.total-row{display:flex;justify-content:space-between;font-family:var(--cond);font-size:1.5rem;font-weight:600;margin-bottom:.4rem}
+.drawer .note{font-size:.8rem;opacity:.6;margin-bottom:1rem;line-height:1.45}
+.drawer .cta{width:100%;justify-content:center}
+.toast{position:fixed;left:50%;bottom:calc(1.4rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  transform:translate(-50%,140%);background:var(--ink);color:var(--cream);z-index:120;
+  padding:.9rem 1.5rem;border-radius:999px;font-weight:600;transition:transform .45s cubic-bezier(.22,1,.36,1);
+  box-shadow:0 18px 40px rgba(0,0,0,.35);max-width:92vw;text-align:center}
+.toast.on{transform:translate(-50%,0)}
+/* ---------- mobile: zoomed framing, big tap targets ---------- */
+button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.hero,.journey,.fabric{height:100vh;height:100svh}
+.journey{touch-action:pan-y}
+@media(max-width:640px){
+  html{font-size:18px}
+  body{font-size:1rem;line-height:1.5}
+  .topbar{padding:max(.7rem,env(safe-area-inset-top,0px)) 1rem .7rem;gap:.7rem}
+  .logo{font-size:1.25rem;letter-spacing:.22em}
+  .cart-btn{min-height:44px;padding:.55rem 1.05rem;font-size:.82rem}
+  /* hero: shirt fills the frame */
+  .hero-shirt{width:min(70svh,104vw);top:57%}
+  .hero-word{font-size:20.5vw;top:35%}
+  .hero-sub{font-size:7.4vw;letter-spacing:.26em;top:13%}
+  .hero-price{top:19.5%;right:1rem}
+  .hero-price .amt{font-size:1.7rem}
+  .hero-cap{left:1rem;right:5.5rem;max-width:none;bottom:4.4rem}
+  .hero-cap p{font-size:1.45rem}
+  .hero-hint{right:1rem;bottom:4.4rem}
+  .hero-final{left:1rem;right:1rem;bottom:11%}
+  .hero-final h1{font-size:3.1rem}
+  .cta{min-height:52px;padding:1rem 1.7rem;font-size:.88rem}
+  .sec-head{padding:3rem 1.1rem .8rem;gap:.8rem}
+  .sec-head h2{font-size:2.7rem}
+  .sec-head p{font-size:1rem;margin-left:0}
+  /* rack: bigger shirts, finger flip */
+  .rack-stage{height:64svh}
+  .rack-item{width:min(54svh,90vw)}
+  .rack-info{padding:0 1.1rem;gap:1rem}
+  .rack-info .name{font-size:2rem}
+  .rack-info .meta{font-size:.95rem}
+  .sizes button{width:2.9rem;height:2.9rem;font-size:1rem}
+  .rack-nav{margin-left:0}
+  .arrow-btn{width:3.4rem;height:3.4rem}
+  .rack-dots button{width:2.1rem;height:2.1rem;padding:.68rem;background-clip:content-box}
+  .rack-dots button.on{transform:none;background-color:var(--gold);background-clip:content-box}
+  .drag-note{font-size:.8rem}
+  /* studio */
+  .studio-grid{padding:1rem 1.1rem 0;gap:1.4rem}
+  .studio-stage{min-height:60svh;border-radius:22px}
+  .studio-shirt{width:94%}
+  .studio-word{font-size:13.5vw}
+  .swatch{width:3.3rem;height:3.3rem}
+  .pills button{min-height:48px;padding:.75rem 1.25rem;font-size:1rem}
+  .ctrl h3{font-size:.85rem}
+  .studio-name{font-size:1.45rem}
+  /* journey panels zoomed */
+  .panel .big{font-size:20vw}
+  .panel .p-shirt{width:min(62svh,98vw)}
+  .panel .p-photo{width:88vw;height:60svh}
+  .panel .p-info{left:1.1rem;right:1.1rem;bottom:10.5%;text-shadow:0 2px 16px rgba(0,0,0,.65)}
+  .panel .p-info .nm{font-size:1.9rem}
+  .panel .p-info .ds{font-size:1.35rem}
+  .journey-bar{left:1.1rem;right:1.1rem;bottom:1.6rem}
+  /* collection: one big card per row */
+  .filters{padding:0 1.1rem 1.3rem}
+  .filters button{min-height:48px;padding:.75rem 1.35rem;font-size:.85rem}
+  .grid{grid-template-columns:1fr;padding:0 1.1rem;gap:1.3rem}
+  .card .nm{font-size:1.45rem}
+  .card .fb{font-size:.98rem}
+  .card .pr{font-size:1.45rem}
+  .quick{min-height:54px;font-size:.88rem}
+  /* fabric */
+  .fabric-copy{left:1.1rem;right:1.1rem;top:11%}
+  .fabric-copy h2{font-size:2.9rem}
+  .fabric-steps{left:1.1rem;right:1.1rem;bottom:7.5%;gap:.85rem}
+  .fstep p{font-size:.98rem;max-width:80vw}
+  .fstep b{font-size:1.2rem}
+  /* gallery */
+  .gal-track{padding:1rem 1.1rem}
+  .gal-item{width:82vw;height:56svh}
+  footer{padding:3.5rem 1.1rem 2.6rem}
+  footer p{font-size:1rem}
+  .news input{min-height:54px;font-size:1rem;width:100%}
+  .news .cta{width:100%;justify-content:center}
+  .marquee-track{font-size:1.35rem}
+  /* cart: full-width bottom sheet */
+  .drawer{top:auto;left:0;right:0;bottom:0;width:auto;max-height:88dvh;
+    border-radius:26px 26px 0 0;transform:translateY(105%)}
+  .drawer.on{transform:none}
+  .drawer header{padding:1.1rem 1.2rem}
+  .drawer .x{width:2.9rem;height:2.9rem}
+  .cart-items{padding:1rem 1.2rem}
+  .ci .nm{font-size:1.02rem}
+  .ci .ds{font-size:.92rem}
+  .qty button{width:2.6rem;height:2.6rem}
+  .ci .rm{min-height:44px;padding:.4rem .6rem;font-size:.9rem}
+  .drawer footer{padding:1.1rem 1.2rem}
+  .toast{font-size:.98rem;width:max-content}
+}
+@media(prefers-reduced-motion:reduce){
+  .marquee-track,.hero-hint .arr{animation:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo">LIB<span>AAS</span></div>
+  <nav>
+    <a href="#rack">Rack</a><a href="#studio">Studio</a><a href="#journey">Journey</a><a href="#collection">Collection</a>
+  </nav>
+  <button class="cart-btn" id="cartOpen" aria-label="Open cart">Cart<b id="cartCount">0</b></button>
+</header>
+
+<!-- ============ HERO : pinned scroll dive ============ -->
+<div class="hero-wrap" id="heroWrap">
+  <div class="hero" id="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-sub" id="heroSub">PEHNAWA</div>
+    <div class="hero-word l" id="wordL">LIB</div>
+    <div class="hero-word r" id="wordR">AAS</div>
+    <div class="hero-shirt" id="heroShirt">
+      <img src="images/img1.jpg" alt="LIBAAS white premium shirt on a hanger" data-stage="0">
+      <img src="images/img2.jpg" alt="" data-stage="1">
+      <img src="images/img3.jpg" alt="" data-stage="2">
+      <img src="images/img4.jpg" alt="" data-stage="3">
+    </div>
+    <div class="hero-macro" id="heroMacro"><img src="images/img5.jpg" alt="Macro close-up of LIBAAS shirt collar, weave and pearl button"></div>
+    <div class="hero-model" id="heroModel"><img src="images/img6.jpg" alt="Man wearing a crisp LIBAAS white shirt in warm studio light"></div>
+    <div class="hero-price" id="heroPrice">
+      <div class="from">Shirts from</div>
+      <div class="amt">Rs 3,999</div>
+      <div class="demo">Demo prices</div>
+    </div>
+    <div class="hero-final" id="heroFinal">
+      <div class="k">LIBAAS — Premium Shirts</div>
+      <h1>Pehno.<br><em>Jamcho.</em><br>Chalo.</h1>
+      <a class="cta" href="#rack">Shop the rack ↓</a>
+    </div>
+    <div class="hero-cap" id="heroCap">
+      <div class="stage" id="capStage">01 — The Shirt</div>
+      <p id="capText">Ek shirt, jo pehente hi mehfil jam jaye.</p>
+    </div>
+    <div class="hero-hint" id="heroHint"><span class="arr">↓</span>Scroll</div>
+    <div class="hero-progress" id="heroProgress"></div>
+  </div>
+</div>
+<div class="ajrak"></div>
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="mqTrack"></div></div>
+
+<!-- ============ RACK ============ -->
+<section class="rack-sec" id="rack">
+  <div class="sec-head">
+    <span class="no">01</span>
+    <h2>The <em>Rack</em></h2>
+    <p>Rail par latki shirts ko drag karke flip karein — jo pasand aye, size choose karke cart mein daal dein.</p>
+  </div>
+  <div class="rack-stage" id="rackStage">
+    <div class="rack-floor"></div>
+    <div class="rail"></div>
+  </div>
+  <div class="rack-info">
+    <div>
+      <div class="name" id="rackName">—</div>
+      <div class="meta" id="rackMeta">—</div>
+    </div>
+    <div class="price" id="rackPrice">—</div>
+    <div class="sizes" id="rackSizes" role="group" aria-label="Choose size"></div>
+    <button class="cta" id="rackAdd">Add to cart</button>
+    <div class="rack-nav">
+      <button class="arrow-btn" id="rackPrev" aria-label="Previous shirt">←</button>
+      <button class="arrow-btn" id="rackNext" aria-label="Next shirt">→</button>
+    </div>
+  </div>
+  <div class="rack-dots" id="rackDots"></div>
+  <div class="drag-note">← Drag to flip →</div>
+</section>
+
+<!-- ============ STUDIO ============ -->
+<section class="studio" id="studio">
+  <div class="sec-head">
+    <span class="no">02</span>
+    <h2>Shirt <em>Studio</em></h2>
+    <p>Apni shirt khud banao — rang, kapra aur collar choose karo, shirt ko drag karke ghumao bhi.</p>
+  </div>
+  <div class="studio-grid">
+    <div class="studio-stage" id="studioStage">
+      <div class="studio-word" id="studioWord">SAFAID</div>
+      <div class="studio-shirt" id="studioShirt"><img id="studioImg" src="images/img1.jpg" alt="Your customised LIBAAS shirt"></div>
+      <div class="studio-tag">Drag to tilt</div>
+    </div>
+    <div class="ctrl">
+      <h3>Rang — Colour</h3>
+      <div class="swatches" id="swatches"></div>
+      <h3>Kapra — Fabric</h3>
+      <div class="pills" id="fabrics"></div>
+      <h3>Collar</h3>
+      <div class="pills" id="collars"></div>
+      <h3>Size</h3>
+      <div class="sizes" id="studioSizes" role="group" aria-label="Choose size"></div>
+      <div class="studio-price">
+        <span class="amt" id="studioPrice">Rs 4,499</span>
+        <span class="demo">Demo price</span>
+      </div>
+      <div class="studio-name" id="studioName">Safaid Classic — Cotton, Classic collar</div>
+      <p style="margin:1.1rem 0"><button class="cta" id="studioAdd">Add my shirt to cart</button></p>
+    </div>
+  </div>
+</section>
+<div class="ajrak"></div>
+
+<!-- ============ JOURNEY ============ -->
+<div class="journey-wrap" id="journey">
+  <div class="journey">
+    <div class="journey-track" id="journeyTrack"></div>
+    <div class="journey-bar"><i id="journeyBar"></i></div>
+  </div>
+</div>
+
+<!-- ============ COLLECTION ============ -->
+<section class="collection" id="collection">
+  <div class="sec-head">
+    <span class="no">03</span>
+    <h2>Poori <em>Collection</em></h2>
+    <p>Formal se kurta tak — har mood ke liye ek LIBAAS. Prices demo hain, style asal hai.</p>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<!-- ============ FABRIC TECH ============ -->
+<div class="fabric-wrap" id="fabricWrap">
+  <div class="fabric">
+    <img class="bg" id="fabricImg" src="images/img5.jpg" alt="Extreme close-up of shirt weave, stitching and mother-of-pearl button">
+    <div class="fabric-copy">
+      <h2>Kapra<br><em>qareeb se</em></h2>
+    </div>
+    <div class="fabric-steps" id="fabricSteps">
+      <div class="fstep"><span class="n">1</span><div><b>Fine Weave</b><p>Ghana buna hua cotton — saans leta hai, paseena nahi rokta. Karachi ki garmi mein bhi thanda.</p></div></div>
+      <div class="fstep"><span class="n">2</span><div><b>Pakki Silai</b><p>Har seam double-stitched. Collar din bhar khara, cuff hamesha crisp.</p></div></div>
+      <div class="fstep"><span class="n">3</span><div><b>Pearl Buttons</b><p>Mother-of-pearl buttons, haath se tanke hue — chhoti cheez, bara farq.</p></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ GALLERY ============ -->
+<section class="gallery">
+  <div class="sec-head">
+    <span class="no">04</span>
+    <h2>Mehfil <em>Gallery</em></h2>
+    <p>Drag karke dekhein — daftar, haveli, aur har woh jagah jahan LIBAAS jamta hai.</p>
+  </div>
+  <div class="gal-view" id="galView"><div class="gal-track" id="galTrack"></div></div>
+  <div class="drag-note">← Drag →</div>
+</section>
+
+<footer>
+  <div class="big">LIB<span>AAS</span></div>
+  <p>Nayi collection, pehle aapko. Email chhorein — jab naya rang aye ga, khabar sab se pehle aap tak.</p>
+  <form class="news" id="newsForm">
+    <input type="email" id="newsEmail" placeholder="aapka@email.com" required aria-label="Email address">
+    <button class="cta" type="submit">Join karein</button>
+  </form>
+  <div class="foot-note">LIBAAS — Demo store · Prices are demo · Pehno. Jamcho. Chalo.</div>
+</footer>
+<div class="ajrak"></div>
+
+<!-- ============ CART ============ -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping cart">
+  <header><h3>Cart</h3><button class="x" id="cartClose" aria-label="Close cart">✕</button></header>
+  <div class="cart-items" id="cartItems"></div>
+  <footer>
+    <div class="total-row"><span>Total</span><span id="cartTotal">Rs 0</span></div>
+    <p class="note">Demo store hai — asal checkout nahi. Order message copy karke jahan chahein bhej dein.</p>
+    <button class="cta" id="copyOrder">Copy order message</button>
+  </footer>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
+const seg=(p,a,b)=>clamp((p-a)/(b-a),0,1);
+const ease=t=>t*t*(3-2*t);
+const fmt=n=>"Rs "+n.toLocaleString("en-PK");
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ================= data ================= */
+const RACK=[
+ {name:"Safaid Classic",img:"images/img1.jpg",fabric:"Cotton Poplin",cat:"Formal",price:4499,bg:"#efe6d2"},
+ {name:"Raat Black",img:"images/img2.jpg",fabric:"Cotton Twill",cat:"Formal",price:4799,bg:"#2a2724"},
+ {name:"Zaitoon Olive",img:"images/img3.jpg",fabric:"Khaddar",cat:"Casual",price:4299,bg:"#3a3f2a"},
+ {name:"Mehroon",img:"images/img4.jpg",fabric:"Cotton Satin",cat:"Formal",price:4999,bg:"#45101b"},
+ {name:"Aasman Sky",img:"images/img7.jpg",fabric:"Linen Blend",cat:"Linen",price:4199,bg:"#33506e"},
+ {name:"Neel Navy",img:"images/img8.jpg",fabric:"Cotton Poplin",cat:"Formal",price:4699,bg:"#1d2f4d"},
+ {name:"Ret Sand",img:"images/img9.jpg",fabric:"Pure Linen",cat:"Linen",price:3999,bg:"#8a6f4d"},
+ {name:"Dhara Stripe",img:"images/img10.jpg",fabric:"Cotton Oxford",cat:"Casual",price:4399,bg:"#dfe7ee"},
+];
+const COLLECTION=[
+ ...RACK,
+ {name:"Haveli Kurta",img:"images/img11.jpg",fabric:"Embroidered Khaddar",cat:"Kurta",price:6499,bg:"#45101b",cover:true},
+ {name:"Ajrak Check",img:"images/img12.jpg",fabric:"Cotton Check",cat:"Casual",price:4599,bg:"#efe3d3"},
+ {name:"Bagh Check",img:"images/img13.jpg",fabric:"Cotton Check",cat:"Casual",price:4499,bg:"#e6e4d2"},
+ {name:"Sage Linen",img:"images/img14.jpg",fabric:"Pure Linen",cat:"Linen",price:4099,bg:"#5c6650"},
+ {name:"Safaid Kurta Shirt",img:"images/img1.jpg",fabric:"Khaddar · Mandarin",cat:"Kurta",price:4799,bg:"#efe6d2"},
+];
+
+/* ================= cart ================= */
+let cart=[];
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("on");
+  clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2600);}
+function addToCart(item){
+  const key=item.name+"|"+item.desc+"|"+item.size;
+  const found=cart.find(c=>c.key===key);
+  if(found)found.qty++; else cart.push({...item,key,qty:1});
+  renderCart(); toast(item.name+" ("+item.size+") cart mein aa gayi ✓");
+}
+function renderCart(){
+  const box=$("#cartItems");
+  $("#cartCount").textContent=cart.reduce((s,c)=>s+c.qty,0);
+  if(!cart.length){box.innerHTML='<div class="cart-empty">Cart khaali hai.<br>Rack se ek shirt chunein, mehfil jamayein.</div>';}
+  else box.innerHTML=cart.map((c,i)=>`
+    <div class="ci">
+      <div class="thumb" style="background:${c.bg}"><img class="${c.cover?"cover":""}" src="${c.img}" alt=""></div>
+      <div>
+        <div class="nm">${c.name}</div>
+        <div class="ds">${c.desc} · Size ${c.size}</div>
+        <div class="row">
+          <span class="qty"><button data-dec="${i}" aria-label="Decrease">−</button><b>${c.qty}</b><button data-inc="${i}" aria-label="Increase">+</button></span>
+          <button class="rm" data-rm="${i}">Hatao</button>
+        </div>
+      </div>
+      <div class="amt">${fmt(c.price*c.qty)}</div>
+    </div>`).join("");
+  $("#cartTotal").textContent=fmt(cart.reduce((s,c)=>s+c.price*c.qty,0));
+  box.querySelectorAll("[data-inc]").forEach(b=>b.onclick=()=>{cart[b.dataset.inc].qty++;renderCart();});
+  box.querySelectorAll("[data-dec]").forEach(b=>b.onclick=()=>{const c=cart[b.dataset.dec];c.qty--;if(c.qty<1)cart.splice(b.dataset.dec,1);renderCart();});
+  box.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{cart.splice(b.dataset.rm,1);renderCart();});
+}
+function openCart(o){$("#drawer").classList.toggle("on",o);$("#scrim").classList.toggle("on",o);}
+$("#cartOpen").onclick=()=>openCart(true);
+$("#cartClose").onclick=()=>openCart(false);
+$("#scrim").onclick=()=>openCart(false);
+addEventListener("keydown",e=>{if(e.key==="Escape")openCart(false);});
+$("#copyOrder").onclick=async()=>{
+  if(!cart.length){toast("Cart khaali hai — pehle shirt chunein");return;}
+  const lines=["Assalam-o-Alaikum! LIBAAS se order karna hai:",""];
+  cart.forEach(c=>lines.push(`• ${c.name} (${c.desc}) — Size ${c.size} × ${c.qty} = ${fmt(c.price*c.qty)}`));
+  lines.push("",`Total: ${fmt(cart.reduce((s,c)=>s+c.price*c.qty,0))} (demo prices)`);
+  const text=lines.join("\n");
+  try{await navigator.clipboard.writeText(text);toast("Order message copy ho gaya ✓");}
+  catch(e){
+    const ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);
+    ta.select();document.execCommand("copy");ta.remove();toast("Order message copy ho gaya ✓");
+  }
+};
+renderCart();
+
+/* ================= marquee ================= */
+const mqItems=["Formal","Casual","Kurta","Linen","Khaddar","Pehno · Jamcho · Chalo"];
+$("#mqTrack").innerHTML=(mqItems.concat(mqItems,mqItems,mqItems))
+  .map(t=>`<span>${t} <em>✦</em></span>`).join("");
+
+/* ================= size pickers ================= */
+function sizePicker(el,initial,onPick){
+  let cur=initial;
+  el.innerHTML=["S","M","L","XL"].map(s=>`<button class="${s===cur?"on":""}" data-s="${s}">${s}</button>`).join("");
+  el.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    cur=b.dataset.s;
+    el.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
+    onPick&&onPick(cur);
+  });
+  return ()=>cur;
+}
+
+/* ================= rack ================= */
+const rackStage=$("#rackStage");
+RACK.forEach((p,i)=>{
+  const d=document.createElement("div");d.className="rack-item";
+  d.innerHTML=`<img src="${p.img}" alt="${p.name} shirt on a hanger">`;
+  d.onclick=()=>{if(Math.abs(dragMoved)<6)setRack(i);};
+  rackStage.appendChild(d);
+});
+const rackItems=$$(".rack-item");
+$("#rackDots").innerHTML=RACK.map((_,i)=>`<button aria-label="Shirt ${i+1}"></button>`).join("");
+const rackDots=$$("#rackDots button");
+rackDots.forEach((d,i)=>d.onclick=()=>setRack(i));
+let rackPos=0, rackTarget=0, dragMoved=0;
+const rackSize=sizePicker($("#rackSizes"),"M");
+function paintRack(){
+  rackItems.forEach((el,i)=>{
+    const off=i-rackPos, a=Math.abs(off);
+    el.style.transform=`translateX(calc(-50% + ${off*46}%)) rotateY(${clamp(off,-2,2)*-34}deg) scale(${1-Math.min(a,2)*0.16})`;
+    el.style.zIndex=String(50-Math.round(a*10));
+    el.style.opacity=a>3.2?0:1;
+    el.style.filter=`brightness(${1-Math.min(a,2)*0.28})`;
+    el.style.pointerEvents=a>3.2?"none":"auto";
+  });
+  const idx=clamp(Math.round(rackPos),0,RACK.length-1), p=RACK[idx];
+  $("#rackName").textContent=p.name;
+  $("#rackMeta").textContent=`${p.fabric} · ${p.cat} · S / M / L / XL`;
+  $("#rackPrice").innerHTML=`${fmt(p.price)} <small>demo</small>`;
+  rackDots.forEach((d,i)=>d.classList.toggle("on",i===idx));
+}
+function setRack(i){rackTarget=clamp(i,0,RACK.length-1);}
+$("#rackPrev").onclick=()=>setRack(Math.round(rackTarget)-1);
+$("#rackNext").onclick=()=>setRack(Math.round(rackTarget)+1);
+$("#rackAdd").onclick=()=>{
+  const p=RACK[clamp(Math.round(rackPos),0,RACK.length-1)];
+  addToCart({name:p.name,desc:p.fabric,price:p.price,img:p.img,bg:p.bg,size:rackSize()});
+};
+let rackDrag=null;
+rackStage.addEventListener("pointerdown",e=>{rackDrag={x:e.clientX,pos:rackTarget};dragMoved=0;rackStage.setPointerCapture(e.pointerId);});
+rackStage.addEventListener("pointermove",e=>{
+  if(!rackDrag)return;
+  const dx=e.clientX-rackDrag.x; dragMoved=dx;
+  rackTarget=clamp(rackDrag.pos-dx/(rackStage.clientWidth*0.22),-0.4,RACK.length-0.6);
+});
+const rackEnd=()=>{if(rackDrag){rackTarget=clamp(Math.round(rackTarget),0,RACK.length-1);rackDrag=null;}};
+rackStage.addEventListener("pointerup",rackEnd);
+rackStage.addEventListener("pointercancel",rackEnd);
+
+/* ================= studio ================= */
+const COLORS=[
+ {id:"white",label:"Safaid",word:"SAFAID",img:"images/img1.jpg",sw:"#f6f1e6",stage:"#eadfc8",ink:"#1c1917"},
+ {id:"black",label:"Raat",word:"RAAT",img:"images/img2.jpg",sw:"#26262a",stage:"#23201d",ink:"#f3ead9"},
+ {id:"olive",label:"Zaitoon",word:"ZAITOON",img:"images/img3.jpg",sw:"#4c5430",stage:"#3a3f2a",ink:"#f3ead9"},
+ {id:"maroon",label:"Mehroon",word:"MEHROON",img:"images/img4.jpg",sw:"#6e1423",stage:"#45101b",ink:"#f3ead9"},
+ {id:"sky",label:"Aasman",word:"AASMAN",img:"images/img7.jpg",sw:"#5b84b4",stage:"#33506e",ink:"#f3ead9"},
+];
+const FABRICS=[{label:"Cotton",add:0},{label:"Linen",add:300},{label:"Khaddar",add:200}];
+const COLLARS=[{label:"Classic",add:0},{label:"Mandarin",add:150},{label:"Button-down",add:100}];
+let stColor=COLORS[0], stFabric=FABRICS[0], stCollar=COLLARS[0];
+const studioSize=sizePicker($("#studioSizes"),"M");
+$("#swatches").innerHTML=COLORS.map((c,i)=>
+  `<button class="swatch ${i===0?"on":""}" data-i="${i}" aria-label="${c.label}"><i style="background:${c.sw}"></i></button>`).join("");
+$$("#swatches .swatch").forEach(b=>b.onclick=()=>{
+  stColor=COLORS[b.dataset.i];
+  $$("#swatches .swatch").forEach(x=>x.classList.toggle("on",x===b));
+  paintStudio(true);
+});
+function pillRow(el,items,pick){
+  el.innerHTML=items.map((f,i)=>`<button class="${i===0?"on":""}" data-i="${i}">${f.label}${f.add?" +"+f.add:""}</button>`).join("");
+  el.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    el.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));
+    pick(items[b.dataset.i]); paintStudio(false);
+  });
+}
+pillRow($("#fabrics"),FABRICS,f=>stFabric=f);
+pillRow($("#collars"),COLLARS,c=>stCollar=c);
+function studioTotal(){return 4499+stFabric.add+stCollar.add;}
+function paintStudio(animate){
+  const stage=$("#studioStage"), img=$("#studioImg"), word=$("#studioWord");
+  stage.style.background=stColor.stage;
+  stage.style.color=stColor.ink;
+  word.textContent=stColor.word;
+  if(animate&&!reduced){
+    img.animate([{opacity:0,transform:"translateY(26px) rotate(-2deg)"},{opacity:1,transform:"none"}],
+      {duration:550,easing:"cubic-bezier(.22,1,.36,1)"});
+    word.animate([{opacity:0,letterSpacing:".3em"},{opacity:.16,letterSpacing:".04em"}],{duration:650,easing:"ease-out"});
+  }
+  img.src=stColor.img;
+  $("#studioPrice").textContent=fmt(studioTotal());
+  $("#studioName").textContent=`${stColor.label} ${stCollar.label==="Mandarin"?"Kurta Shirt":"Classic"} — ${stFabric.label}, ${stCollar.label} collar`;
+}
+paintStudio(false);
+$("#studioAdd").onclick=()=>addToCart({
+  name:stColor.label+" Studio Shirt",
+  desc:`${stFabric.label} · ${stCollar.label} collar`,
+  price:studioTotal(),img:stColor.img,bg:stColor.stage,size:studioSize()});
+/* studio drag tilt */
+let tilt={x:0,y:0,tx:0,ty:0}, studioDrag=null;
+const studioStage=$("#studioStage");
+studioStage.addEventListener("pointerdown",e=>{studioDrag={x:e.clientX,y:e.clientY};});
+addEventListener("pointermove",e=>{
+  if(!studioDrag)return;
+  tilt.ty=clamp((e.clientX-studioDrag.x)/6,-26,26);
+  tilt.tx=clamp(-(e.clientY-studioDrag.y)/8,-14,14);
+});
+addEventListener("pointerup",()=>{studioDrag=null;tilt.tx=0;tilt.ty=0;});
+
+/* ================= journey ================= */
+const PANELS=[
+ {word:"FORMAL",outline:false,bg:"linear-gradient(160deg,#3a332a,#171310)",img:"images/img1.jpg",name:"Safaid Classic",ds:"Daftar ki shaan",price:4499,fabric:"Cotton Poplin"},
+ {word:"CASUAL",outline:true,bg:"linear-gradient(160deg,#33506e,#131c28)",img:"images/img10.jpg",name:"Dhara Stripe",ds:"Weekend wala mood",price:4399,fabric:"Cotton Oxford"},
+ {word:"KURTA",outline:false,bg:"linear-gradient(160deg,#5c1220,#1d0a0e)",img:"images/img11.jpg",cover:true,name:"Haveli Kurta",ds:"Mehfil ka badshah",price:6499,fabric:"Embroidered Khaddar"},
+ {word:"LINEN",outline:true,bg:"linear-gradient(160deg,#8a6f4d,#2b2115)",img:"images/img9.jpg",name:"Ret Sand",ds:"Garmi ka ilaaj",price:3999,fabric:"Pure Linen"},
+];
+$("#journeyTrack").innerHTML=PANELS.map((p,i)=>`
+  <div class="panel" style="background:${p.bg}">
+    <div class="big ${p.outline?"outline":""}">${p.word}</div>
+    ${p.cover?`<div class="p-photo"><img src="${p.img}" alt="${p.name}"></div>`
+             :`<div class="p-shirt"><img src="${p.img}" alt="${p.name} shirt floating"></div>`}
+    <div class="p-info">
+      <div class="nm">${p.name}</div>
+      <div class="ds">${p.ds}</div>
+      <div class="pr">${fmt(p.price)} <small style="opacity:.6">demo</small></div>
+      <button class="cta" data-jadd="${i}">Add to cart · M</button>
+    </div>
+  </div>`).join("");
+$$("[data-jadd]").forEach(b=>b.onclick=()=>{
+  const p=PANELS[b.dataset.jadd];
+  addToCart({name:p.name,desc:p.fabric,price:p.price,img:p.img,bg:"#2a2724",cover:!!p.cover,size:"M"});
+});
+/* journey drag -> scroll */
+let jDrag=null;
+const journeyEl=$(".journey");
+journeyEl.addEventListener("pointerdown",e=>{
+  if(e.target.closest("button"))return;
+  jDrag={x:e.clientX,y:scrollY};
+});
+addEventListener("pointermove",e=>{
+  if(!jDrag)return;
+  const wrap=$("#journey"), total=wrap.offsetHeight-journeyEl.offsetHeight;
+  scrollTo(0,jDrag.y-(e.clientX-jDrag.x)*(total/journeyEl.clientWidth)*1.4);
+});
+addEventListener("pointerup",()=>jDrag=null);
+
+/* ================= collection ================= */
+const CATS=["All","Formal","Casual","Kurta","Linen"];
+$("#filters").innerHTML=CATS.map((c,i)=>`<button class="${i===0?"on":""}" data-cat="${c}">${c}</button>`).join("");
+$("#grid").innerHTML=COLLECTION.map((p,i)=>`
+  <article class="card" data-cat="${p.cat}">
+    <div class="ph" style="background:${p.bg}">
+      <span class="cat">${p.cat}</span>
+      <img class="${p.cover?"cover":"shirt"}" src="${p.img}" alt="${p.name} — ${p.fabric}" loading="lazy">
+    </div>
+    <div class="bd">
+      <div><div class="nm">${p.name}</div><div class="fb">${p.fabric}</div></div>
+      <div class="pr">${fmt(p.price)}<small>demo price</small></div>
+    </div>
+    <button class="quick" data-qadd="${i}">Quick add · Size M</button>
+  </article>`).join("");
+$$("#filters button").forEach(b=>b.onclick=()=>{
+  $$("#filters button").forEach(x=>x.classList.toggle("on",x===b));
+  $$("#grid .card").forEach(card=>
+    card.classList.toggle("hide",b.dataset.cat!=="All"&&card.dataset.cat!==b.dataset.cat));
+});
+$$("[data-qadd]").forEach(b=>b.onclick=()=>{
+  const p=COLLECTION[b.dataset.qadd];
+  addToCart({name:p.name,desc:p.fabric,price:p.price,img:p.img,bg:p.bg,cover:!!p.cover,size:"M"});
+});
+
+/* ================= gallery ================= */
+const GAL=[
+ {img:"images/img6.jpg",cap:"Daftar, magar style ke saath"},
+ {img:"images/img11.jpg",cap:"Haveli ki shaam"},
+ {img:"images/img4.jpg",cap:"Mehroon",shirt:true,bg:"#45101b"},
+ {img:"images/img5.jpg",cap:"Kapra qareeb se"},
+ {img:"images/img3.jpg",cap:"Zaitoon Khaddar",shirt:true,bg:"#3a3f2a"},
+ {img:"images/img7.jpg",cap:"Aasman Linen",shirt:true,bg:"#33506e"},
+];
+$("#galTrack").innerHTML=GAL.map(g=>g.shirt
+  ?`<div class="gal-item shirt-panel" style="background:${g.bg}"><img src="${g.img}" alt="${g.cap} shirt"><div class="cap">${g.cap}</div></div>`
+  :`<div class="gal-item"><img src="${g.img}" alt="${g.cap}"><div class="cap">${g.cap}</div></div>`).join("");
+let galX=0,galTarget=0,galDrag=null;
+const galView=$("#galView"),galTrack=$("#galTrack");
+function galClamp(v){return clamp(v,-Math.max(0,galTrack.scrollWidth-galView.clientWidth+40),0);}
+galView.addEventListener("pointerdown",e=>{galDrag={x:e.clientX,pos:galTarget};});
+addEventListener("pointermove",e=>{if(galDrag)galTarget=galClamp(galDrag.pos+(e.clientX-galDrag.x));});
+addEventListener("pointerup",()=>galDrag=null);
+
+/* ================= newsletter ================= */
+$("#newsForm").onsubmit=e=>{
+  e.preventDefault();
+  toast("Shukriya! Nayi collection ki khabar sab se pehle aapko milegi ✓");
+  $("#newsEmail").value="";
+};
+
+/* ================= scroll scenes ================= */
+const heroWrap=$("#heroWrap"),hero=$("#hero"),heroShirt=$("#heroShirt");
+const heroImgs=$$("#heroShirt img");
+const CAPTIONS=[
+ [0,"01 — The Shirt","Ek shirt, jo pehente hi mehfil jam jaye."],
+ [.2,"02 — Rang Badlo","Safaid se raat, zaitoon se mehroon — har rang, ek hi fit."],
+ [.48,"03 — Kapra Qareeb Se","Camera kapray ke andar — weave, silai, pearl button."],
+ [.78,"04 — Pehna Hua","Ab shirt hanger par nahi, aap par."],
+];
+let mouse={x:0,y:0,sx:0,sy:0};
+if(matchMedia("(pointer:fine)").matches){
+  addEventListener("pointermove",e=>{
+    mouse.x=(e.clientX/innerWidth-.5)*2;
+    mouse.y=(e.clientY/innerHeight-.5)*2;
+  });
+}
+function hexLerp(c1,c2,t){
+  const a=parseInt(c1.slice(1),16),b=parseInt(c2.slice(1),16);
+  const r=Math.round(lerp(a>>16,b>>16,t)),g=Math.round(lerp(a>>8&255,b>>8&255,t)),bl=Math.round(lerp(a&255,b&255,t));
+  return `rgb(${r},${g},${bl})`;
+}
+function bgAt(p){
+  const stops=[[0,"#f3ead9"],[.34,"#e7dbc0"],[.55,"#2b2521"],[.8,"#1a1512"],[1,"#14100e"]];
+  for(let i=1;i<stops.length;i++){
+    if(p<=stops[i][0])return hexLerp(stops[i-1][1],stops[i][1],seg(p,stops[i-1][0],stops[i][0]));
+  }
+  return stops.at(-1)[1];
+}
+function paintHero(p){
+  hero.style.background=bgAt(p);
+  const split=ease(seg(p,.06,.52)), wordFade=1-seg(p,.5,.66);
+  const wordCol=hexLerp("#1c1917","#f3ead9",seg(p,.4,.58));
+  const wl=$("#wordL"),wr=$("#wordR");
+  wl.style.transform=`translate(calc(-.02em - ${split*34}vw),-50%) scale(${1+split*.55})`;
+  wr.style.transform=`translate(calc(.02em + ${split*34}vw),-50%) scale(${1+split*.55})`;
+  wl.style.opacity=wr.style.opacity=wordFade;
+  wl.style.color=wr.style.color=wordCol;
+  const sub=$("#heroSub");
+  sub.style.transform=`translate(-50%,${-seg(p,0,.4)*60}px) scale(${1+seg(p,0,.5)*.8})`;
+  sub.style.opacity=1-seg(p,.3,.5);
+  /* shirt: float, recolor, dive into collar */
+  const dive=ease(seg(p,.3,.62));
+  const shirtScale=lerp(.94,3.1,dive)*(1+Math.sin(performance.now()/1400)*.008);
+  heroShirt.style.transform=
+    `translate(calc(-50% + ${mouse.sx*16}px),calc(-50% + ${mouse.sy*12+dive*16}vh)) `+
+    `rotate(${lerp(-2.5,3,dive)+mouse.sx*2}deg) scale(${shirtScale})`;
+  heroShirt.style.transformOrigin="50% 24%";
+  heroShirt.style.opacity=1-seg(p,.56,.68);
+  const windows=[[.16,.24],[.34,.42],[.5,.58]];
+  heroImgs.forEach((img,i)=>{
+    let o=1;
+    if(i===0)o=1-seg(p,windows[0][0],windows[0][1]);
+    else if(i<3)o=seg(p,windows[i-1][0],windows[i-1][1])*(1-seg(p,windows[i][0],windows[i][1]));
+    else o=seg(p,windows[2][0],windows[2][1]);
+    img.style.opacity=o;
+  });
+  /* macro dive */
+  const macro=$("#heroMacro"), mIn=ease(seg(p,.54,.68)), mOut=seg(p,.78,.9);
+  macro.style.opacity=mIn*(1-mOut);
+  macro.style.transform=`scale(${lerp(1.45,1.02,mIn)+mOut*.25})`;
+  /* model finale */
+  const model=$("#heroModel"), mo=ease(seg(p,.8,.95));
+  model.style.opacity=mo;
+  model.style.transform=`scale(${lerp(1.18,1,mo)})`;
+  const fin=$("#heroFinal"), fo=ease(seg(p,.86,.98));
+  fin.style.opacity=fo;
+  fin.style.transform=`translateY(${(1-fo)*44}px)`;
+  fin.style.pointerEvents=fo>.6?"auto":"none";
+  fin.style.visibility=fo>.02?"visible":"hidden";
+  /* captions + chrome */
+  let cap=CAPTIONS[0];
+  CAPTIONS.forEach(c=>{if(p>=c[0])cap=c;});
+  if($("#capStage").textContent!==cap[1]){
+    $("#capStage").textContent=cap[1];$("#capText").textContent=cap[2];
+  }
+  const capEl=$("#heroCap");
+  capEl.style.opacity=1-seg(p,.84,.92);
+  capEl.style.color=hexLerp("#1c1917","#f3ead9",seg(p,.4,.58));
+  $("#heroHint").style.opacity=1-seg(p,.02,.12);
+  $("#heroHint").style.color=capEl.style.color;
+  $("#heroPrice").style.opacity=1-seg(p,.25,.4);
+  $("#heroProgress").style.width=(p*100)+"%";
+}
+function progressOf(wrap){
+  /* measure against the pinned child's own height, not innerHeight —
+     mobile browser chrome showing/hiding must not make the scrub jump */
+  const r=wrap.getBoundingClientRect();
+  const pinned=wrap.firstElementChild;
+  return clamp(-r.top/(wrap.offsetHeight-pinned.offsetHeight),0,1);
+}
+function frame(){
+  mouse.sx=lerp(mouse.sx,mouse.x,.06);
+  mouse.sy=lerp(mouse.sy,mouse.y,.06);
+  paintHero(reduced?0:progressOf(heroWrap));
+  /* rack easing */
+  rackPos=lerp(rackPos,rackTarget,rackDrag?.35:.09);
+  if(Math.abs(rackPos-rackTarget)<.001)rackPos=rackTarget;
+  paintRack();
+  /* studio tilt */
+  tilt.x=lerp(tilt.x,tilt.tx,.1); tilt.y=lerp(tilt.y,tilt.ty,.1);
+  $("#studioShirt").style.transform=`rotateY(${tilt.y}deg) rotateX(${tilt.x}deg)`;
+  /* journey */
+  const jp=progressOf($("#journey"));
+  const track=$("#journeyTrack");
+  track.style.transform=`translateX(${-jp*(track.scrollWidth-journeyEl.clientWidth)}px)`;
+  $("#journeyBar").style.width=(jp*100)+"%";
+  /* fabric */
+  const fp=progressOf($("#fabricWrap"));
+  const fimg=$("#fabricImg");
+  fimg.style.transform=`scale(${lerp(1.35,1,fp)}) translateX(${lerp(4,-2,fp)}%)`;
+  $$("#fabricSteps .fstep").forEach((s,i)=>s.classList.toggle("on",fp>.12+i*.3));
+  /* gallery */
+  galX=lerp(galX,galTarget,.1);
+  galTrack.style.transform=`translateX(${galX}px)`;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
+<script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="ea5e676a-84da-4785-9586-5b6f417b231d" data-app-host="app.netlify.com" data-account-tier="free"></script>
